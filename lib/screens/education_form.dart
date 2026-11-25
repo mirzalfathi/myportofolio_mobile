@@ -19,23 +19,13 @@ class _EducationFormPageState extends State<EducationFormPage> {
   String _startYear = "";
   String _endYear = "";
 
-  final List<String> _levels = [
-    'SD',
-    'SMP',
-    'SMA/SMK',
-    'D3',
-    'S1',
-    'S2',
-    'S3',
-  ];
+  final List<String> _levels = ['SD', 'SMP', 'SMA/SMK', 'D3', 'S1', 'S2', 'S3'];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Center(
-          child: Text('Tambah Riwayat Edukasi'),
-        ),
+        title: const Center(child: Text('Tambah Riwayat Edukasi')),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
@@ -83,10 +73,10 @@ class _EducationFormPageState extends State<EducationFormPage> {
                   ),
                   initialValue: _level,
                   items: _levels
-                      .map((level) => DropdownMenuItem(
-                            value: level,
-                            child: Text(level),
-                          ))
+                      .map(
+                        (level) =>
+                            DropdownMenuItem(value: level, child: Text(level)),
+                      )
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() {
@@ -152,7 +142,8 @@ class _EducationFormPageState extends State<EducationFormPage> {
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
                   decoration: InputDecoration(
-                    hintText: "https://drive.google.com/thumbnail?id=...&sz=w1000",
+                    hintText:
+                        "https://drive.google.com/thumbnail?id=...&sz=w1000",
                     labelText: "URL Foto",
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5.0),
@@ -169,7 +160,7 @@ class _EducationFormPageState extends State<EducationFormPage> {
                     }
                     final uri = Uri.tryParse(value);
                     if (uri == null || !uri.isAbsolute) {
-                        return "Masukkan URL yang valid!";
+                      return "Masukkan URL yang valid!";
                     }
                     return null;
                   },
@@ -254,7 +245,9 @@ class _EducationFormPageState extends State<EducationFormPage> {
                           context: context,
                           builder: (context) {
                             return AlertDialog(
-                              title: const Text('Edukasi berhasil ditambahkan!'),
+                              title: const Text(
+                                'Edukasi berhasil ditambahkan!',
+                              ),
                               content: SingleChildScrollView(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
