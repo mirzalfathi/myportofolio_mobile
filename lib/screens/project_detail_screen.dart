@@ -43,9 +43,28 @@ class ProjectDetailScreen extends StatelessWidget {
             const SizedBox(height: 8),
             Text('Category: ${project.category}'),
             const SizedBox(height: 4),
+            Text('Started At: ${project.startedAt}'),
+            const SizedBox(height: 4),
+            Text('Ended At: ${project.endedAt ?? '-'}'),
+            const SizedBox(height: 4),
             Text('Period: $period'),
             const SizedBox(height: 4),
+            Text('Status: ${project.isOngoing ? 'Ongoing' : 'Completed'}'),
+            const SizedBox(height: 4),
             Text('Stars: ${project.starCount}'),
+            const SizedBox(height: 4),
+            Text('Starred by you: ${project.isStarred ? 'Yes' : 'No'}'),
+            if (project.starredByNames.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text('Starred by: ${project.starredByNames}'),
+            ],
+            if (project.id != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                'ID: ${project.id}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
             const SizedBox(height: 16),
             const Text(
               'Description',

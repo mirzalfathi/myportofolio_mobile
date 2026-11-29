@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/models/project.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
+import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
@@ -64,7 +65,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
       );
       if (!mounted) return;
 
-      await showDialog<void>(
+      final goToList = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('Pengalaman berhasil ditambahkan!'),
@@ -82,14 +83,26 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
           ),
           actions: [
             TextButton(
-              child: const Text('OK'),
-              onPressed: () => Navigator.pop(context),
+              child: const Text('Tambah Lagi'),
+              onPressed: () => Navigator.pop(context, false),
+            ),
+            ElevatedButton(
+              child: const Text('Lihat Daftar'),
+              onPressed: () => Navigator.pop(context, true),
             ),
           ],
         ),
       );
 
       if (!mounted) return;
+      if (goToList == true) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => const ProjectListScreen()),
+        );
+        return;
+      }
+
       _formKey.currentState!.reset();
       setState(() {
         _title = '';
