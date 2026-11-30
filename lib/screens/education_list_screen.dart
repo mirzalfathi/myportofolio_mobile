@@ -3,6 +3,7 @@ import 'package:myportofolio_mobile/models/education.dart';
 import 'package:myportofolio_mobile/screens/education_detail_screen.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
+
 import 'package:provider/provider.dart';
 
 class EducationListScreen extends StatefulWidget {
