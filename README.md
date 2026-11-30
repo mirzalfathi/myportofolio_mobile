@@ -40,9 +40,13 @@ Website portofolio mobile pribadi Mirza Al Fathi, dibuat untuk menampilkan profi
 4. GlobalKey<FormState> dipakai untuk mengontrol status form dari luar. Tiap validator memeriksa isi field-nya dan mengembalikan null kalau isinya valid, atau String berisi pesan error yang muncul di bawah field. Saat tombol Simpan ditekan, validate() menjalankan semua validator sekaligus, dan kalau hasilnya false, dialog atau proses simpan tidak dijalankan.
 
 ### Tugas 9
-
+1. @JsonSerializable(fieldRename: FieldRename.snake) dan @JsonKey(includeToJson: false) dipakai karena penulisan key manual pada Map<String, dynamic> rentan salah dan tidak terdeteksi saat kompilasi. FieldRename.snake mengonversi camelCase ke snake_case sesuai Django, sedangkan includeToJson: false mencegah field milik server seperti id ikut terkirim. Bug yang dicegah: menulis projectTitle padahal backend mengharapkan project_title, yang berujung data ditolak server tanpa error di sisi klien.
+2. Future harus dibuat di initState() karena build() bisa dipanggil berulang, sehingga request akan terulang dan tampilan kembali ke loading, sedangkan initState() hanya berjalan sekali. ApiClient melempar ApiException karena null tidak menjelaskan penyebab kegagalan dan mudah terlewat dicek, sementara exception membawa kode dan pesan error yang dapat ditampilkan lewat snapshot.hasError.
+3. SessionAuthentication memakai cookie yang dikelola otomatis oleh browser, sedangkan TokenAuthentication memakai token yang disimpan klien dan dikirim lewat header Authorization. Aplikasi mobile menggunakan token karena bukan browser dan tidak mengelola cookie atau CSRF secara otomatis. Session tetap aktif karena website Django dan halaman admin masih login melalui browser.
+4. Job build memeriksa kualitas kode secara otomatis (format, flutter analyze, dan flutter test), lalu build_apk membangun berkas APK untuk perangkat Android. Berkas *.g.dart masuk .gitignore karena dihasilkan otomatis oleh build_runner dan dapat dibuat ulang, sehingga repositori tetap bersih. CI tetap bisa berjalan karena workflow menjalankan build_runner terlebih dahulu sebelum analisis dan build.
 
 ---
 ## AI Disclosure
 1. Tugas 7 - Menggunakan Claude untuk membantu menjawab pertanyaan reflektif (https://claude.ai/share/7802b538-9a6b-4975-8f81-01c4517f39cc)
-2. Tugas 8 - Menggunakan Claude untuk membantu memperbaiki error navigasi, menyusun struktur form baru (education_form.dart), serta pengecekan checklist tugas. (https://claude.ai/share/4fac8ac4-f869-4e7b-aeac-4523daba66dd, )
+2. Tugas 8 - Menggunakan Claude untuk membantu memperbaiki error navigasi, menyusun struktur form baru (education_form.dart), serta pengecekan checklist tugas. (https://claude.ai/share/4fac8ac4-f869-4e7b-aeac-4523daba66dd)
+3. Tugas 9 - Menggunakan Claude untuk membantu menjawab pertanyaan reflektif (https://claude.ai/share/6a8fcfa0-ac53-4b46-beb1-cd10909b05a9)
