@@ -1,3 +1,5 @@
+[![CI](https://github.com/mirzalfathi/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/mirzalfathi/myportofolio_mobile/actions/workflows/main.yaml)
+
 Nama : Mirza
 NPM : 2506618572
 Kelas : PBP A
@@ -36,6 +38,9 @@ Website portofolio mobile pribadi Mirza Al Fathi, dibuat untuk menampilkan profi
 2. Scaffold, AppBar, dan Drawer bikin tampilan tiap halaman seragam, mulai dari kerangka, bilah judul, sampai menu sampingnya. Drawer-nya sendiri hanya satu widget, LeftDrawer, yang dipakai ulang lewat drawer: const LeftDrawer(). Jadi kalau menunya mau diubah, cukup edit di satu tempat dan semua halaman ikut berubah. Untuk contoh warna, Colors.indigo dipakai di AppBar pada project_form.dart dan education_form.dart, juga di DrawerHeader pada left_drawer.dart. Cek dulu apakah colorScheme.primary di main.dart memang indigo. Kalau iya, tampilannya konsisten dengan menu.dart
 3. Form disusun vertikal pakai Column, bukan Row, karena field memang diisi berurutan dari atas ke bawah, dan Padding dipakai untuk memberi jarak antar-input. Masalahnya, Column tidak bisa di-scroll secara default. Di layar yang sempit atau saat keyboard muncul, kontennya bisa melebihi layar dan memicu RenderFlex overflow. Itu sebabnya SingleChildScrollView benar-benar dibutuhkan, bukan sekadar pelengkap.
 4. GlobalKey<FormState> dipakai untuk mengontrol status form dari luar. Tiap validator memeriksa isi field-nya dan mengembalikan null kalau isinya valid, atau String berisi pesan error yang muncul di bawah field. Saat tombol Simpan ditekan, validate() menjalankan semua validator sekaligus, dan kalau hasilnya false, dialog atau proses simpan tidak dijalankan.
+
+### Tugas 9
+
 
 ---
 ## AI Disclosure
