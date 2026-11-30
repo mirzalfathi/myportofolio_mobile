@@ -37,9 +37,8 @@ class EducationDetailScreen extends StatelessWidget {
             ],
             Text(
               education.institutionName,
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text('Level: ${education.level.toUpperCase()}'),
